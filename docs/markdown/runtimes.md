@@ -12,11 +12,11 @@
 
 ## 离线导入
 
-<p>输入必须是已准备、封装摘要且匹配目标平台的 Runtime，不能把普通 Node 安装目录直接传给 import-runtime。已有完整制品目录时，可先校验，再打包并导入：</p><pre><code class="language-bash">node bin/tunmo-extension.mjs validate runtime /absolute/prepared/runtime
-node bin/tunmo-extension.mjs pack runtime /absolute/prepared/runtime /absolute/node.runtime.tunmo
-node bin/tunmo-extension.mjs import-runtime /absolute/node.runtime.tunmo
-node bin/tunmo-extension.mjs status</code></pre><p>也可直接 <code>import-runtime /absolute/prepared/runtime</code>；如果取得的是可信来源提供的匹配 <code>.tunmo</code> 包，直接执行 import-runtime，无需对归档运行只接收目录的 validate。导入会执行内容校验及清单声明的健康检查。</p><p>需要在 Agent 源码仓库构建 Node 制品时，先取得 <code>resources/runtime-builds.json</code> 中与当前平台对应的官方归档，再运行以下构建命令；输入归档的 SHA-256 必须与锁定配置一致，输出目录必须尚不存在：</p><pre><code class="language-bash">node scripts/build-node-runtime.mjs /absolute/downloads/node-archive /absolute/new/node-runtime-build
-node bin/tunmo-extension.mjs import-runtime /absolute/new/node-runtime-build/node.runtime.tunmo</code></pre><p>将 node-archive 替换为配置中的实际归档文件。当前构建配置固定 Node 26.0.0，提供 <code>darwin-arm64</code> 和 <code>win32-arm64</code> 两个目标；脚本按当前进程平台选择，不是交叉编译器，不代表其他平台已经验证。输出含 <code>runtime/</code>、<code>node.runtime.tunmo</code> 和 <code>report.json</code>。Runtime 版本与文档站点版本互相独立。</p><p>两个 shared-node 示例要求 <code>org.nodejs.node@^26.0.0</code>。向同一个管理库导入匹配制品后，系统会重新尝试解析 pending-dependencies；再次 status 确认 ready，并启动新的 Agent 进程。只导入更高版本 Runtime 不会改写已就绪安装的精确绑定。</p><p>管理入口不执行 npm/pip 安装脚本。大型目录导入限制为 16 GiB / 200,000 文件；v1 <code>.tunmo</code> 格式仍限制 512 MiB 解包、256 MiB 压缩，不能直接用于大型 GIS 环境。</p>
+<p>输入必须是已准备、封装摘要且匹配目标平台的 Runtime，不能把普通 Node 安装目录直接传给 import-runtime。已有完整制品目录时，可先校验，再打包并导入：</p><pre><code class="language-bash">node apps/agent/bin/tunmo-extension.mjs validate runtime /absolute/prepared/runtime
+node apps/agent/bin/tunmo-extension.mjs pack runtime /absolute/prepared/runtime /absolute/node.runtime.tunmo
+node apps/agent/bin/tunmo-extension.mjs import-runtime /absolute/node.runtime.tunmo
+node apps/agent/bin/tunmo-extension.mjs status</code></pre><p>也可直接 <code>import-runtime /absolute/prepared/runtime</code>；如果取得的是可信来源提供的匹配 <code>.tunmo</code> 包，直接执行 import-runtime，无需对归档运行只接收目录的 validate。导入会执行内容校验及清单声明的健康检查。</p><p>需要在 Agent 源码仓库构建 Node 制品时，先取得 <code>scripts/runtime-builds.json</code> 中与当前平台对应的官方归档，再运行以下构建命令；输入归档的 SHA-256 必须与锁定配置一致，输出目录必须尚不存在：</p><pre><code class="language-bash">node scripts/build-node-runtime.mjs /absolute/downloads/node-archive /absolute/new/node-runtime-build
+node apps/agent/bin/tunmo-extension.mjs import-runtime /absolute/new/node-runtime-build/node.runtime.tunmo</code></pre><p>将 node-archive 替换为配置中的实际归档文件。当前构建配置固定 Node 26.0.0，提供 <code>darwin-arm64</code> 和 <code>win32-arm64</code> 两个目标；脚本按当前进程平台选择，不是交叉编译器，不代表其他平台已经验证。输出含 <code>runtime/</code>、<code>node.runtime.tunmo</code> 和 <code>report.json</code>。Runtime 版本与文档站点版本互相独立。</p><p>两个 shared-node 示例要求 <code>org.nodejs.node@^24.21.0 || ^26.0.0</code>。向同一个管理库导入匹配制品后，系统会重新尝试解析 pending-dependencies；再次 status 确认 ready，并启动新的 Agent 进程。只导入更高版本 Runtime 不会改写已就绪安装的精确绑定。</p><p>管理入口不执行 npm/pip 安装脚本。大型目录导入限制为 16 GiB / 200,000 文件；v1 <code>.tunmo</code> 格式仍限制 512 MiB 解包、256 MiB 压缩，不能直接用于大型 GIS 环境。</p>
 
 ## 启动与清理
 
@@ -37,15 +37,15 @@ node bin/tunmo-extension.mjs import-runtime /absolute/new/node-runtime-build/nod
 
 ## 内容依据
 
-- `sdk/README.md`
+- `packages/extension-sdk/README.md`
 - `src/extension-host/runtime/resolver.ts`
 - `src/extension-host/management/archive.ts`
 - `src/extension-host/execution/contracts.ts`
 - `src/extension-host/execution/policy.ts`
 - `docs/runtime-declarative-launch.md`
 - `docs/runtime-channel.md`
-- `bin/tunmo-extension.mjs`
-- `resources/runtime-builds.json`
+- `apps/agent/bin/tunmo-extension.mjs`
+- `scripts/runtime-builds.json`
 - `scripts/build-node-runtime.mjs`
 - `scripts/build-windows-helper.mjs`
 - `src/extension-host/management/package-installations.ts`

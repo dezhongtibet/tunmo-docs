@@ -12,11 +12,11 @@ Share complete environments by content identity and bind every session to a trac
 
 ## Offline import
 
-<p>Use a prepared, digest-sealed runtime for the target platform. An ordinary Node installation directory is not valid import-runtime input. For a complete runtime directory, validate it, then package and import it:</p><pre><code class="language-bash">node bin/tunmo-extension.mjs validate runtime /absolute/prepared/runtime
-node bin/tunmo-extension.mjs pack runtime /absolute/prepared/runtime /absolute/node.runtime.tunmo
-node bin/tunmo-extension.mjs import-runtime /absolute/node.runtime.tunmo
-node bin/tunmo-extension.mjs status</code></pre><p>You may also run <code>import-runtime /absolute/prepared/runtime</code> directly. If a trusted source supplies a matching <code>.tunmo</code> package, import it directly; validate accepts a directory, not an archive. Import performs content verification and any health check declared in the manifest.</p><p>To build a Node artifact from the Agent repository, obtain the official archive selected for your current platform in <code>resources/runtime-builds.json</code>, then run the build command below. Its SHA-256 must match the locked configuration, and the output directory must not already exist:</p><pre><code class="language-bash">node scripts/build-node-runtime.mjs /absolute/downloads/node-archive /absolute/new/node-runtime-build
-node bin/tunmo-extension.mjs import-runtime /absolute/new/node-runtime-build/node.runtime.tunmo</code></pre><p>Replace node-archive with the actual archive named in the configuration. The build configuration currently pins Node 26.0.0 and provides <code>darwin-arm64</code> and <code>win32-arm64</code> targets. The script selects the current process platform; it is not a cross-compiler and does not establish support for other platforms. Outputs include <code>runtime/</code>, <code>node.runtime.tunmo</code>, and <code>report.json</code>. Runtime versions are independent of documentation-site versions.</p><p>Both shared-node examples require <code>org.nodejs.node@^26.0.0</code>. Importing a matching artifact into the same management store retries pending dependencies. Run status again to confirm ready, then start a new Agent process. Importing a newer runtime alone does not change the exact bindings of an already-ready installation.</p><p>Management does not run npm/pip installation scripts. Large directory imports are limited to 16 GiB and 200,000 files. The v1 <code>.tunmo</code> format retains limits of 512 MiB unpacked and 256 MiB compressed and cannot directly package large GIS environments.</p>
+<p>Use a prepared, digest-sealed runtime for the target platform. An ordinary Node installation directory is not valid import-runtime input. For a complete runtime directory, validate it, then package and import it:</p><pre><code class="language-bash">node apps/agent/bin/tunmo-extension.mjs validate runtime /absolute/prepared/runtime
+node apps/agent/bin/tunmo-extension.mjs pack runtime /absolute/prepared/runtime /absolute/node.runtime.tunmo
+node apps/agent/bin/tunmo-extension.mjs import-runtime /absolute/node.runtime.tunmo
+node apps/agent/bin/tunmo-extension.mjs status</code></pre><p>You may also run <code>import-runtime /absolute/prepared/runtime</code> directly. If a trusted source supplies a matching <code>.tunmo</code> package, import it directly; validate accepts a directory, not an archive. Import performs content verification and any health check declared in the manifest.</p><p>To build a Node artifact from the Agent repository, obtain the official archive selected for your current platform in <code>scripts/runtime-builds.json</code>, then run the build command below. Its SHA-256 must match the locked configuration, and the output directory must not already exist:</p><pre><code class="language-bash">node scripts/build-node-runtime.mjs /absolute/downloads/node-archive /absolute/new/node-runtime-build
+node apps/agent/bin/tunmo-extension.mjs import-runtime /absolute/new/node-runtime-build/node.runtime.tunmo</code></pre><p>Replace node-archive with the actual archive named in the configuration. The build configuration currently pins Node 26.0.0 and provides <code>darwin-arm64</code> and <code>win32-arm64</code> targets. The script selects the current process platform; it is not a cross-compiler and does not establish support for other platforms. Outputs include <code>runtime/</code>, <code>node.runtime.tunmo</code>, and <code>report.json</code>. Runtime versions are independent of documentation-site versions.</p><p>Both shared-node examples require <code>org.nodejs.node@^24.21.0 || ^26.0.0</code>. Importing a matching artifact into the same management store retries pending dependencies. Run status again to confirm ready, then start a new Agent process. Importing a newer runtime alone does not change the exact bindings of an already-ready installation.</p><p>Management does not run npm/pip installation scripts. Large directory imports are limited to 16 GiB and 200,000 files. The v1 <code>.tunmo</code> format retains limits of 512 MiB unpacked and 256 MiB compressed and cannot directly package large GIS environments.</p>
 
 ## Startup and cleanup
 
@@ -37,15 +37,15 @@ node bin/tunmo-extension.mjs import-runtime /absolute/new/node-runtime-build/nod
 
 ## Sources
 
-- `sdk/README.md`
+- `packages/extension-sdk/README.md`
 - `src/extension-host/runtime/resolver.ts`
 - `src/extension-host/management/archive.ts`
 - `src/extension-host/execution/contracts.ts`
 - `src/extension-host/execution/policy.ts`
 - `docs/runtime-declarative-launch.md`
 - `docs/runtime-channel.md`
-- `bin/tunmo-extension.mjs`
-- `resources/runtime-builds.json`
+- `apps/agent/bin/tunmo-extension.mjs`
+- `scripts/runtime-builds.json`
 - `scripts/build-node-runtime.mjs`
 - `scripts/build-windows-helper.mjs`
 - `src/extension-host/management/package-installations.ts`

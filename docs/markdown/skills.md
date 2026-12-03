@@ -24,7 +24,7 @@ node scripts/validate-skill.mjs ./generated-skills/release-notes</code></pre><p>
 
 ## 扩展配套 Skills
 
-<p>Host 0.1.4 起，扩展可在清单声明包内 Skills。已安装、启用且依赖就绪的扩展会在新会话自动加载对应版本的 Skill。</p><p><code>qgis-runtime</code> 与 <code>geopandas-runtime</code> 指导现有工具及任务脚本的使用。Skill 本身不注册工具；<code>gis_execute_python</code> / <code>geopandas_execute_python</code> 来自对应扩展版本，QGIS 的受控算法允许清单不会因加载 Skill 扩大。</p><p>停用模块可撤销工具执行，但旧会话已经加载的 Skill 内容仍在上下文中；新会话刷新列表。已有旧插件要先通过模块管理更新并加载新版工具一次，之后编写或修改任务脚本可以在当前会话完成。不要把模块配套 Skill 复制到全局目录，以免绕过它的加载生命周期。</p>
+<p>Host 0.1.4 起，扩展可在清单声明包内 Skills。已安装、启用且依赖就绪的扩展会在新会话自动加载对应版本的 Skill。</p><p>插件也可以带 Skills。QGIS 与 GeoPandas 插件分别带 <code>qgis</code>、<code>geopandas</code>，指导现有工具、运行环境的准备与任务脚本。插件的 Skill 随当前身份启用的插件在新会话加载，与受管包的 Skill 一起按名称去重。Skill 本身不注册工具；<code>execute_python</code> 等工具来自插件的 MCP 服务，QGIS 的受控算法允许清单不会因加载 Skill 扩大。</p><p>插件的添加与启停在新会话生效。停用 v1 模块可撤销工具执行，但旧会话已经加载的 Skill 内容仍在上下文中；新会话刷新列表。不要把配套 Skill 复制到全局目录，以免绕过它的加载生命周期。</p>
 
 ## Skill 加载诊断
 
@@ -48,8 +48,9 @@ node scripts/validate-skill.mjs ./generated-skills/release-notes</code></pre><p>
 
 - `skills/skill-creator/scripts/create-skill.mjs`
 - `skills/skill-creator/scripts/validate-skill.mjs`
-- `src/launcher.ts`
+- `apps/agent/src/launcher.ts`
 - `docs/skill-creator-design.md`
-- `sdk/README.md`
-- `src/skill-diagnostics.ts`
+- `packages/extension-sdk/README.md`
+- `packages/agent-core/src/startup/skill-diagnostics.ts`
 - `test/rpc/skill-diagnostics.integration.test.mjs`
+- `packages/plugins/src/plugin-session.ts`

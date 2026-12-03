@@ -24,7 +24,7 @@ node scripts/validate-skill.mjs ./generated-skills/release-notes</code></pre><p>
 
 ## Skills bundled with extensions
 
-<p>Starting with Host 0.1.4, extensions can declare bundled Skills in their manifests. When an extension is installed, enabled, and has its dependencies ready, new sessions automatically load the Skill for the selected extension version.</p><p><code>qgis-runtime</code> and <code>geopandas-runtime</code> explain how to use the existing tools and task scripts. A Skill does not register tools itself: <code>gis_execute_python</code> and <code>geopandas_execute_python</code> come from their respective extension versions. Loading a Skill does not expand QGIS's controlled algorithm allowlist.</p><p>Disabling a module revokes tool execution, but any Skill content already loaded in an existing session remains in its context. New sessions refresh the list. Older plugin installations must first be updated through module management and load the new tools once; task scripts can then be written or modified within the current session. Do not copy a module's bundled Skill into the global directory, as this would bypass its loading lifecycle.</p>
+<p>Starting with Host 0.1.4, extensions can declare bundled Skills in their manifests. When an extension is installed, enabled, and has its dependencies ready, new sessions automatically load the Skill for the selected extension version.</p><p>Plugins can also bundle Skills. The QGIS and GeoPandas plugins bundle <code>qgis</code> and <code>geopandas</code>, which explain the existing tools, runtime preparation, and task scripts. A plugin's Skills load in new sessions with the plugins enabled for the current identity, and are deduplicated by name together with managed package Skills. A Skill does not register tools itself: tools such as <code>execute_python</code> come from the plugin's MCP server. Loading a Skill does not expand QGIS's controlled algorithm allowlist.</p><p>Adding, enabling, or disabling a plugin takes effect in new sessions. Disabling a v1 module revokes tool execution, but any Skill content already loaded in an existing session remains in its context. New sessions refresh the list. Do not copy a bundled Skill into the global directory, as this would bypass its loading lifecycle.</p>
 
 ## Skill load diagnostics
 
@@ -48,8 +48,9 @@ node scripts/validate-skill.mjs ./generated-skills/release-notes</code></pre><p>
 
 - `skills/skill-creator/scripts/create-skill.mjs`
 - `skills/skill-creator/scripts/validate-skill.mjs`
-- `src/launcher.ts`
+- `apps/agent/src/launcher.ts`
 - `docs/skill-creator-design.md`
-- `sdk/README.md`
-- `src/skill-diagnostics.ts`
+- `packages/extension-sdk/README.md`
+- `packages/agent-core/src/startup/skill-diagnostics.ts`
 - `test/rpc/skill-diagnostics.integration.test.mjs`
+- `packages/plugins/src/plugin-session.ts`
