@@ -1,0 +1,43 @@
+# v1 modules and migration
+
+> Documentation version: v0.3.0
+
+QGIS and GeoPandas are now provided by plugins. tunmo-module manages only v1 modules already installed on this machine. Identities that used v1 move to the plugins with plugin migrate.
+
+## What changed
+
+<p>QGIS and GeoPandas used to be the v1 optional modules <code>qgis</code> and <code>geopandas</code> (extensions <code>com.tunmo.tools.qgis</code> and <code>com.tunmo.tools.geopandas</code>), which <code>tunmo-module</code> planned, downloaded, and enabled. They are now provided by the MCP plugins <code>cn.tunmo.tools.qgis</code> and <code>cn.tunmo.tools.geopandas</code>. Releases no longer include <code>optional-extensions/</code> or <code>resources/optional-modules.json</code>, and <code>tunmo-module</code> can no longer download modules.</p><dl><dt>Machines that never installed v1</dt><dd>You do not need this page. Add the plugins from the plugin index as described on the <a href="qgis.md">QGIS</a> and <a href="geopandas.md">GeoPandas</a> pages.</dd><dt>Machines with v1 installed</dt><dd>The v1 modules stay in place, and an enabled v1 module keeps providing its tools until migration. Migrate each identity once with <code>plugin migrate</code>; <code>tunmo-module</code> can still inspect and manage the installed modules.</dd></dl>
+
+## Check installed v1 modules
+
+<pre><code class="language-bash">node apps/agent/bin/tunmo-module.mjs list
+node apps/agent/bin/tunmo-module.mjs status qgis
+node apps/agent/bin/tunmo-module.mjs status geopandas</code></pre><p>Releases no longer contain v1 module definitions, so <code>tunmo-module</code> rebuilds the QGIS and GeoPandas definitions from the user-level installation records on this machine. On a machine that never installed v1, <code>modules</code> in the <code>status</code> output is empty, and other operations on a module report <code>ModuleNotFound</code>. list and status read local state only and do not use the network.</p><p>After any identity migrates, v1 is disabled on this machine: <code>status</code> shows <code>enabled: false</code> and <code>state: "disabled"</code>. While a migration is running, <code>operation.action</code> may be <code>migrate</code>.</p>
+
+## Migrate to the plugins
+
+<p>Migration is per identity. Pass either <code>--account-key</code> (32 lowercase hexadecimal characters) or <code>--guest-session-id</code> (a UUID v4), not both. Fetch a plan first, show it to the user, and confirm only after the user agrees:</p><pre><code class="language-bash">node apps/agent/bin/tunmo-extension.mjs plugin migrate qgis --account-key ACCOUNT_KEY
+# Present the plan and obtain user confirmation; replace PLAN_ID with the returned planId.
+node apps/agent/bin/tunmo-extension.mjs plugin migrate qgis --account-key ACCOUNT_KEY --confirm PLAN_ID</code></pre><p>For GeoPandas, replace <code>qgis</code> with <code>geopandas</code>. Without <code>--confirm</code>, the command only plans. If no migration is needed, it returns <code>needed: false</code> with a <code>reason</code> of <code>migrated</code> (this identity has already migrated), <code>v1-disabled</code>, or <code>v1-not-installed</code>. Otherwise it returns <code>needed: true</code>, a <code>planId</code>, the <code>plan</code>, and the plugin review result in <code>review</code>. A plan is valid for one hour.</p><p><code>plan.runtime.action</code> tells you whether a download is needed:</p><dl><dt>reuse</dt><dd>The runtime installed for v1 is the one the plugin would choose. On confirmation it is linked (copied across volumes) into the plugin's shared directory. Nothing is downloaded.</dd><dt>shared</dt><dd>The plugin's shared directory already has a usable runtime (another identity migrated, or the plugin installed one itself). Nothing is downloaded.</dd><dt>download</dt><dd>The plugin downloads its runtime the first time the runtime is prepared, and asks the user for consent before downloading. When online, <code>catalog.downloadBytes</code> gives the download size.</dd></dl><p>After confirmation, the plugin is added to this identity and enabled (if the identity had already added it, its version and enabled state are kept). The first identity to migrate records the migration and disables v1 on this machine. Other identities can still migrate later; until they do, they have no GIS tools. The v1 installation records, runtime, and download cache are kept. When the result has <code>restartSession: true</code>, start a new session for this identity.</p><aside class="note"><strong>Usage note</strong><p>Only the planning step uses the network (plugin index, plugin archive, and runtime Catalog). With <code>--offline</code>, only local caches are used, and missing content reports <code>DataTransferDenied</code>. <code>reuse</code> links every file and then rereads all of them to verify the digest; for QGIS this can take several minutes, with no progress output. If any step fails, the migration stops where it is; fetch a new plan and confirm it to continue from that point.</p></aside>
+
+## Everyday operations on installed v1 modules
+
+<p>The following commands work only for v1 modules already installed on this machine, and none of them downloads anything. Choose the one that matches your current need:</p><dl><dt><code>node apps/agent/bin/tunmo-module.mjs disable qgis</code></dt><dd>Disable the module and request that its workers stop, while keeping the runtime.</dd><dt><code>node apps/agent/bin/tunmo-module.mjs enable qgis</code></dt><dd>Re-enable an installed module whose local runtime is intact. <code>--confirm</code> is not needed.</dd><dt><code>node apps/agent/bin/tunmo-module.mjs check qgis</code></dt><dd>Check the installed runtime's content and health.</dd><dt><code>node apps/agent/bin/tunmo-module.mjs cancel qgis</code></dt><dd>Request cancellation of an ongoing management operation, then wait for the original command to exit and query its status.</dd><dt><code>node apps/agent/bin/tunmo-module.mjs rollback qgis</code></dt><dd>Switch to the previous successful binding. A usable previous version must exist.</dd><dt><code>node apps/agent/bin/tunmo-module.mjs uninstall qgis</code></dt><dd>Uninstall the module and attempt to reclaim its artifacts. Workspaces, sessions, persistent artifacts, and the download cache are retained. Shared runtimes and runtimes held by leases are not reclaimed immediately. The runtime linked or copied to the plugin during migration is not affected.</dd></dl><p><code>plan</code>, <code>update</code>, and <code>repair</code> need a download definition and now report <code>ModuleNotFound</code>. v1 modules no longer receive updates; newer versions come from the plugins.</p><p>To return to v1, first disable or remove the plugin for this identity (<code>plugin disable</code> or <code>plugin remove</code>), then re-enable the v1 module. Nothing is downloaded while the local runtime is intact:</p><pre><code class="language-bash">node apps/agent/bin/tunmo-extension.mjs plugin disable cn.tunmo.tools.qgis --account-key ACCOUNT_KEY
+node apps/agent/bin/tunmo-module.mjs enable qgis</code></pre>
+
+## Output and disabling
+
+<p>Successful operations return one JSON object on stdout; <code>help</code> returns help text. With <code>--events</code>, stderr emits <code>module-progress</code> JSONL. On failure, stderr receives one <code>module-error</code> line and the exit code is 1.</p><p>Disabling revokes execution permissions for old snapshots and stops module workers, but a stop request does not mean the processes have already exited. If the result contains <code>workersStopped: false</code> or <code>state: stopping</code>, continue querying status. After re-enabling or rolling back, create a new session; old snapshots do not regain execution permissions.</p><dl><dt>enabled and available</dt><dd>The former represents the enablement policy; the latter represents resource availability. They are independent.</dd><dt>health</dt><dd>The result of the latest check. A status query does not necessarily scan all files again.</dd><dt>restartSession</dt><dd>When true, create a new Agent session. reload does not rebuild managed snapshots.</dd></dl>
+
+## Sources
+
+- `apps/agent/bin/tunmo-module.mjs`
+- `apps/agent/src/commands/module-cli.ts`
+- `packages/plugins/src/migration/module-definitions.ts`
+- `packages/plugins/src/migration/module-migration.ts`
+- `packages/extension-host/src/modules/service.ts`
+- `packages/extension-host/src/modules/plans.ts`
+- `packages/extension-host/src/modules/status.ts`
+- `docs/optional-module-management.md`
+- `docs/adr/0025-v1-gis-modules-migrate-to-plugins.md`
+- `docs/plugin-platform-work-changes.md`
