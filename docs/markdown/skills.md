@@ -22,6 +22,14 @@ node scripts/validate-skill.mjs ./generated-skills/release-notes</code></pre><p>
 
 <p>将校验通过的完整目录放入 <code>~/.tunmo/agent/skills/</code>，重启 Agent 后检查 <code>skill:release-notes</code>。不要只复制 SKILL.md 而漏掉它引用的文件。</p>
 
+## 从 Tunmo Skill 索引添加
+
+<p>Tunmo 把收录的 Skill 发布在签名的 Skill 索引 <code>tunmo-tools</code>，地址与公钥随发行配置在 <code>packages/plugins/resources/plugin-indexes.json</code>。Skill 按身份添加：下面的命令都带 <code>--account-key ACCOUNT_KEY</code>（32 位小写十六进制）或 <code>--guest-session-id GUEST_ID</code>（UUID v4），启动 Agent 时也带同一个身份参数。</p><pre><code class="language-bash">node apps/agent/bin/tunmo-extension.mjs skill search --account-key ACCOUNT_KEY
+node apps/agent/bin/tunmo-extension.mjs skill review humanizer --from-index --account-key ACCOUNT_KEY
+# 展示审阅结果并取得用户确认，将 DIGEST 替换为返回的 digest
+node apps/agent/bin/tunmo-extension.mjs skill add humanizer --from-index --confirm DIGEST --account-key ACCOUNT_KEY
+node apps/agent/bin/tunmo-extension.mjs list --kind skill --account-key ACCOUNT_KEY</code></pre><p><code>review --from-index</code> 下载归档并按索引的签名记录核对，再审阅解包后的目录，给出内容摘要 <code>digest</code>；<code>add</code> 的 <code>--confirm</code> 带上它，两步之间索引换了内容时拒绝。<code>runsLocalCode</code> 为 true 表示 Skill 带有脚本等会在本机运行的文件，<code>files</code> 列出它们，添加前应先确认。添加、删除与启停在新会话生效；<code>--offline</code> 只用已缓存的索引。</p><p>索引里收录的开源 Skill 各自保留上游许可，来源与改动写在 Skill 目录的 <code>SOURCE.md</code>。部分 Skill 的脚本需要本机已有 Python、LibreOffice 等工具。</p>
+
 ## 扩展配套 Skills
 
 <p>Host 0.1.4 起，扩展可在清单声明包内 Skills。已安装、启用且依赖就绪的扩展会在新会话自动加载对应版本的 Skill。</p><p>插件也可以带 Skills。QGIS 与 GeoPandas 插件分别带 <code>qgis</code>、<code>geopandas</code>，指导现有工具、运行环境的准备与任务脚本。插件的 Skill 随当前身份启用的插件在新会话加载，与受管包的 Skill 一起按名称去重。Skill 本身不注册工具；<code>execute_python</code> 等工具来自插件的 MCP 服务，QGIS 的受控算法允许清单不会因加载 Skill 扩大。</p><p>插件的添加与启停在新会话生效。停用 v1 模块可撤销工具执行，但旧会话已经加载的 Skill 内容仍在上下文中；新会话刷新列表。不要把配套 Skill 复制到全局目录，以免绕过它的加载生命周期。</p>
@@ -54,3 +62,5 @@ node scripts/validate-skill.mjs ./generated-skills/release-notes</code></pre><p>
 - `packages/agent-core/src/startup/skill-diagnostics.ts`
 - `test/rpc/skill-diagnostics.integration.test.mjs`
 - `packages/plugins/src/plugin-session.ts`
+- `apps/agent/src/commands/skill-cli.ts`
+- `packages/plugins/resources/plugin-indexes.json`

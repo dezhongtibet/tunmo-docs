@@ -22,6 +22,14 @@ node scripts/validate-skill.mjs ./generated-skills/release-notes</code></pre><p>
 
 <p>Place the complete, validated directory in <code>~/.tunmo/agent/skills/</code>, restart the Agent, and check for <code>skill:release-notes</code>. Copy the files referenced by SKILL.md along with SKILL.md itself.</p>
 
+## Add from the Tunmo Skill index
+
+<p>Tunmo publishes curated Skills in <code>tunmo-tools</code>, a signed Skill index whose address and public key ship with the release in <code>packages/plugins/resources/plugin-indexes.json</code>. Skills are added per identity: pass <code>--account-key ACCOUNT_KEY</code> (32 lowercase hexadecimal characters) or <code>--guest-session-id GUEST_ID</code> (a UUID v4) to each command below, and start the Agent with the same identity option.</p><pre><code class="language-bash">node apps/agent/bin/tunmo-extension.mjs skill search --account-key ACCOUNT_KEY
+node apps/agent/bin/tunmo-extension.mjs skill review humanizer --from-index --account-key ACCOUNT_KEY
+# Present the review result and obtain user confirmation; replace DIGEST with the returned digest.
+node apps/agent/bin/tunmo-extension.mjs skill add humanizer --from-index --confirm DIGEST --account-key ACCOUNT_KEY
+node apps/agent/bin/tunmo-extension.mjs list --kind skill --account-key ACCOUNT_KEY</code></pre><p><code>review --from-index</code> downloads the archive, checks it against the signed index entry, reviews the unpacked directory, and returns its content <code>digest</code>. Pass that digest to <code>add</code> with <code>--confirm</code>; the add is rejected if the index changed in between. When <code>runsLocalCode</code> is true, the Skill contains files such as scripts that may run on the local machine; <code>files</code> lists them, and they should be confirmed before adding. Adding, removing, enabling, and disabling take effect in new sessions; <code>--offline</code> uses only the cached index.</p><p>Open-source Skills in the index keep their upstream licenses; the source and changes are recorded in <code>SOURCE.md</code> in each Skill directory. Some Skills need local tools such as Python or LibreOffice for their scripts.</p>
+
 ## Skills bundled with extensions
 
 <p>Starting with Host 0.1.4, extensions can declare bundled Skills in their manifests. When an extension is installed, enabled, and has its dependencies ready, new sessions automatically load the Skill for the selected extension version.</p><p>Plugins can also bundle Skills. The QGIS and GeoPandas plugins bundle <code>qgis</code> and <code>geopandas</code>, which explain the existing tools, runtime preparation, and task scripts. A plugin's Skills load in new sessions with the plugins enabled for the current identity, and are deduplicated by name together with managed package Skills. A Skill does not register tools itself: tools such as <code>execute_python</code> come from the plugin's MCP server. Loading a Skill does not expand QGIS's controlled algorithm allowlist.</p><p>Adding, enabling, or disabling a plugin takes effect in new sessions. Disabling a v1 module revokes tool execution, but any Skill content already loaded in an existing session remains in its context. New sessions refresh the list. Do not copy a bundled Skill into the global directory, as this would bypass its loading lifecycle.</p>
@@ -54,3 +62,5 @@ node scripts/validate-skill.mjs ./generated-skills/release-notes</code></pre><p>
 - `packages/agent-core/src/startup/skill-diagnostics.ts`
 - `test/rpc/skill-diagnostics.integration.test.mjs`
 - `packages/plugins/src/plugin-session.ts`
+- `apps/agent/src/commands/skill-cli.ts`
+- `packages/plugins/resources/plugin-indexes.json`
