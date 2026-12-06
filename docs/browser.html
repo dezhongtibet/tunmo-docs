@@ -9,7 +9,7 @@
   <link rel="alternate" hreflang="en" href="en/browser.html">
   <title>网页交互自动化 · Tunmo Agent 文档</title>
   <link rel="stylesheet" href="assets/styles.css?v=7cacecbd1a51">
-  <script src="assets/search-index.js?v=56e8e9069a58" defer></script>
+  <script src="assets/search-index.js?v=25c18156b3f9" defer></script>
   <script src="assets/app.js?v=29a07a919544" defer></script>
   <script src="assets/versions.js?v=a918e94225c3" defer></script>
 </head>
@@ -83,7 +83,7 @@
 
         </div>
         <details class="mobile-toc"><summary><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>本页内容<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><a href="#section-1">浏览器工具与网页读取</a><a href="#section-2">首次使用本机浏览器</a><a href="#section-3">连接已有浏览器</a><a href="#section-4">前端如何接入</a><a href="#section-5">搜索凭据与验证范围</a></div></details>
-        <section><h2 id="section-1">浏览器工具与网页读取<a class="anchor" href="#section-1" aria-label="浏览器工具与网页读取的链接">#</a></h2><p>浏览器工具由项目本地 <code>pi-agent-browser-native</code> 与 <code>agent-browser</code> 提供。Agent 启动时从当前依赖目录加载 Pi 原生扩展及命令，无需全局安装。<code>agent_browser</code> 可打开页面、获取交互快照、点击、填写表单和截图；<code>agent_browser_code</code> 处理循环或分支，<code>agent_browser_tools</code> 列出并启用专门工具。</p><pre><code class="language-json">{"args":["open","https://example.com"]}
+        <section><h2 id="section-1">浏览器工具与网页读取<a class="anchor" href="#section-1" aria-label="浏览器工具与网页读取的链接">#</a></h2><p>浏览器工具由项目本地 <code>pi-agent-browser-native</code> 与 <code>agent-browser</code> 提供。Agent 启动时从当前依赖目录加载 Pi 原生扩展及命令，无需全局安装。<code>agent_browser</code> 可打开页面、获取交互快照、点击、填写表单和截图；页面操作、QA、Electron、页面源码与网络源码等专门工具不默认声明给模型，由 Pi 内置的 <code>tool_search</code> 按需载入；需要循环或分支时用 Pi 的 codemode。</p><pre><code class="language-json">{"args":["open","https://example.com"]}
 {"args":["snapshot","-i"]}</code></pre><p>这些是工具参数示例；通过普通 prompt 交给模型使用，不直接写入 RPC stdin。<a href="web-access.html">web_read</a> 只提取网页文本，不运行 JavaScript 或进行页面交互。</p></section>
         <section><h2 id="section-2">首次使用本机浏览器<a class="anchor" href="#section-2" aria-label="首次使用本机浏览器的链接">#</a></h2><p>首次调用需要本机浏览器的工具时，Agent 先检查 Chrome。若未找到且会话允许联网，会自动下载 Chrome for Testing，完成后重新检查；已有 Chrome 时直接继续。多个会话会等待同一次安装。客户端可从 Pi 原生 <code>extension_ui_request</code> 的 <code>setStatus</code> / <code>notify</code> 事件展示检查、下载、等待、完成及失败状态；下载期间显示已等待时间，上游命令没有可靠的字节进度百分比。</p><p><code>--offline</code> 会阻止自动下载，缺少 Chrome 时工具返回说明性错误；它不是浏览器页面访问的系统级网络隔离。Linux ARM64 没有对应 Chrome for Testing 安装包，需预先安装系统 Chromium。下载失败时检查网络和磁盘空间，再重新调用工具。</p></section>
         <section><h2 id="section-3">连接已有浏览器<a class="anchor" href="#section-3" aria-label="连接已有浏览器的链接">#</a></h2><p>若客户端已经创建可通过 Chrome DevTools Protocol（CDP）访问的浏览器，可为 Agent 进程设置 <code>AGENT_BROWSER_CDP</code>，或调用 <code>agent_browser</code> 的 <code>connect &lt;port&gt;</code> / <code>--cdp &lt;port&gt;</code>。连接后沿用该浏览器会话，跳过本机 Chrome 安装检查。客户端负责开启 CDP、限制端点访问并管理自己创建的浏览器；CDP 提供完整浏览器控制权，只应暴露给可信进程。</p><p>没有已有连接时，<code>agent-browser</code> 默认启动独立的无界面（headless）受管浏览器，不会操作用户已打开的普通浏览器窗口。要观察新窗口，可在首次启动前设置 <code>AGENT_BROWSER_HEADED=1</code>，或在首次工具调用中使用 <code>--headed</code> 和 <code>sessionMode: fresh</code>；已有无界面会话不会自动变成可见窗口。Agent 提供工具能力，不表示具体客户端已提供浏览器画面或按钮。</p></section>

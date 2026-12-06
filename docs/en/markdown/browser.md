@@ -4,7 +4,7 @@ Open pages, inspect interactive snapshots, click, fill forms, and capture screen
 
 ## Browser tools and page reading
 
-<p>The browser tools come from project-local <code>pi-agent-browser-native</code> and <code>agent-browser</code> dependencies. At startup, the Agent loads the native Pi extension and command from the current installation; no global installation is needed. <code>agent_browser</code> opens pages, captures interactive snapshots, clicks, fills forms, and takes screenshots. <code>agent_browser_code</code> handles loops and branches, while <code>agent_browser_tools</code> lists and enables specialized tools.</p><pre><code class="language-json">{"args":["open","https://example.com"]}
+<p>The browser tools come from project-local <code>pi-agent-browser-native</code> and <code>agent-browser</code> dependencies. At startup, the Agent loads the native Pi extension and command from the current installation; no global installation is needed. <code>agent_browser</code> opens pages, captures interactive snapshots, clicks, fills forms, and takes screenshots. Specialized tools for page actions, QA, Electron, page source, and network source are not declared to the model by default; Pi’s built-in <code>tool_search</code> loads them on demand. Use Pi codemode for loops and branches.</p><pre><code class="language-json">{"args":["open","https://example.com"]}
 {"args":["snapshot","-i"]}</code></pre><p>These are tool argument examples for model-driven prompts, not RPC commands to write directly to stdin. <a href="web-access.md">web_read</a> extracts page text without running JavaScript or interacting with the page.</p>
 
 ## First local browser use

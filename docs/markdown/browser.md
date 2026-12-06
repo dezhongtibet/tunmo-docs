@@ -4,7 +4,7 @@
 
 ## 浏览器工具与网页读取
 
-<p>浏览器工具由项目本地 <code>pi-agent-browser-native</code> 与 <code>agent-browser</code> 提供。Agent 启动时从当前依赖目录加载 Pi 原生扩展及命令，无需全局安装。<code>agent_browser</code> 可打开页面、获取交互快照、点击、填写表单和截图；<code>agent_browser_code</code> 处理循环或分支，<code>agent_browser_tools</code> 列出并启用专门工具。</p><pre><code class="language-json">{"args":["open","https://example.com"]}
+<p>浏览器工具由项目本地 <code>pi-agent-browser-native</code> 与 <code>agent-browser</code> 提供。Agent 启动时从当前依赖目录加载 Pi 原生扩展及命令，无需全局安装。<code>agent_browser</code> 可打开页面、获取交互快照、点击、填写表单和截图；页面操作、QA、Electron、页面源码与网络源码等专门工具不默认声明给模型，由 Pi 内置的 <code>tool_search</code> 按需载入；需要循环或分支时用 Pi 的 codemode。</p><pre><code class="language-json">{"args":["open","https://example.com"]}
 {"args":["snapshot","-i"]}</code></pre><p>这些是工具参数示例；通过普通 prompt 交给模型使用，不直接写入 RPC stdin。<a href="web-access.md">web_read</a> 只提取网页文本，不运行 JavaScript 或进行页面交互。</p>
 
 ## 首次使用本机浏览器
