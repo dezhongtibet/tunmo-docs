@@ -1,0 +1,41 @@
+{
+  "versions": [
+    {
+      "id": "v0.3.2",
+      "pages": {
+        "zh-CN": [
+          "browser",
+          "configuration",
+          "extensions",
+          "geopandas",
+          "goals",
+          "index",
+          "modules",
+          "qgis",
+          "quickstart",
+          "rpc",
+          "runtimes",
+          "skills",
+          "troubleshooting",
+          "web-access"
+        ],
+        "en": [
+          "browser",
+          "configuration",
+          "extensions",
+          "geopandas",
+          "goals",
+          "index",
+          "modules",
+          "qgis",
+          "quickstart",
+          "rpc",
+          "runtimes",
+          "skills",
+          "troubleshooting",
+          "web-access"
+        ]
+      }
+    }
+  ]
+}
