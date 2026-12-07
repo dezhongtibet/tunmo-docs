@@ -4,7 +4,7 @@
 
 ## Skill 的用途
 
-<p>Skill 提供任务说明、步骤和配套资源；工具负责实际执行。内置 <code>tunmo-agent</code> 指导 Agent 使用项目能力，<code>skill-creator</code> 帮助生成标准 Skill 目录。</p><p>使用原生 <code>get_commands</code> 查看 <code>skill:*</code> 条目。用户资源沿用 Pi 的项目与用户目录发现机制。</p>
+<p>Skill 提供任务说明、步骤和配套资源；工具负责实际执行。内置 <code>skill-creator</code> 帮助生成标准 Skill 目录。</p><p>使用原生 <code>get_commands</code> 查看 <code>skill:*</code> 条目。用户资源沿用 Pi 的项目与用户目录发现机制。</p>
 
 ## 创建一个 Skill
 

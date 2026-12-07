@@ -9,7 +9,7 @@
   <link rel="alternate" hreflang="en" href="en/skills.html">
   <title>Skills 与知识复用 · Tunmo Agent 文档</title>
   <link rel="stylesheet" href="assets/styles.css?v=7cacecbd1a51">
-  <script src="assets/search-index.js?v=25c18156b3f9" defer></script>
+  <script src="assets/search-index.js?v=dfea3507d2a2" defer></script>
   <script src="assets/app.js?v=29a07a919544" defer></script>
   <script src="assets/versions.js?v=a918e94225c3" defer></script>
 </head>
@@ -83,7 +83,7 @@
 
         </div>
         <details class="mobile-toc"><summary><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>本页内容<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><a href="#section-1">Skill 的用途</a><a href="#section-2">创建一个 Skill</a><a href="#section-3">安装与验证</a><a href="#online-skills">从 Tunmo Skill 索引添加</a><a href="#section-4">扩展配套 Skills</a><a href="#section-5">Skill 加载诊断</a></div></details>
-        <section><h2 id="section-1">Skill 的用途<a class="anchor" href="#section-1" aria-label="Skill 的用途的链接">#</a></h2><p>Skill 提供任务说明、步骤和配套资源；工具负责实际执行。内置 <code>tunmo-agent</code> 指导 Agent 使用项目能力，<code>skill-creator</code> 帮助生成标准 Skill 目录。</p><p>使用原生 <code>get_commands</code> 查看 <code>skill:*</code> 条目。用户资源沿用 Pi 的项目与用户目录发现机制。</p></section>
+        <section><h2 id="section-1">Skill 的用途<a class="anchor" href="#section-1" aria-label="Skill 的用途的链接">#</a></h2><p>Skill 提供任务说明、步骤和配套资源；工具负责实际执行。内置 <code>skill-creator</code> 帮助生成标准 Skill 目录。</p><p>使用原生 <code>get_commands</code> 查看 <code>skill:*</code> 条目。用户资源沿用 Pi 的项目与用户目录发现机制。</p></section>
         <section><h2 id="section-2">创建一个 Skill<a class="anchor" href="#section-2" aria-label="创建一个 Skill的链接">#</a></h2><p>在仓库的 <code>skills/skill-creator</code> 目录执行：</p><pre><code class="language-bash">node scripts/create-skill.mjs \
   --name release-notes \
   --description &quot;Creates release notes from verified changes. Use for release note requests.&quot; \

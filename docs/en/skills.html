@@ -9,7 +9,7 @@
   <link rel="alternate" hreflang="en" href="skills.html">
   <title>Skills and knowledge reuse · Tunmo Agent Docs</title>
   <link rel="stylesheet" href="../assets/styles.css?v=7cacecbd1a51">
-  <script src="search-index.js?v=471ebc0566d5" defer></script>
+  <script src="search-index.js?v=ff1c63ce5c90" defer></script>
   <script src="../assets/app.js?v=29a07a919544" defer></script>
   <script src="../assets/versions.js?v=a918e94225c3" defer></script>
 </head>
@@ -83,7 +83,7 @@
 
         </div>
         <details class="mobile-toc"><summary><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>On this page<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></summary><div><a href="#section-1">What a Skill does</a><a href="#section-2">Create a Skill</a><a href="#section-3">Install and verify</a><a href="#online-skills">Add from the Tunmo Skill index</a><a href="#section-4">Skills bundled with extensions</a><a href="#section-5">Skill load diagnostics</a></div></details>
-        <section><h2 id="section-1">What a Skill does<a class="anchor" href="#section-1" aria-label="Link to What a Skill does">#</a></h2><p>A Skill provides task instructions, steps, and supporting resources; tools perform the actual operations. The built-in <code>tunmo-agent</code> Skill guides the Agent in using project capabilities, while <code>skill-creator</code> helps create a standard Skill directory.</p><p>Use the native <code>get_commands</code> command to find <code>skill:*</code> entries. User resources follow Pi's discovery mechanism for project and user directories.</p></section>
+        <section><h2 id="section-1">What a Skill does<a class="anchor" href="#section-1" aria-label="Link to What a Skill does">#</a></h2><p>A Skill provides task instructions, steps, and supporting resources; tools perform the actual operations. The built-in <code>skill-creator</code> Skill helps create a standard Skill directory.</p><p>Use the native <code>get_commands</code> command to find <code>skill:*</code> entries. User resources follow Pi's discovery mechanism for project and user directories.</p></section>
         <section><h2 id="section-2">Create a Skill<a class="anchor" href="#section-2" aria-label="Link to Create a Skill">#</a></h2><p>Run the following from the repository's <code>skills/skill-creator</code> directory:</p><pre><code class="language-bash">node scripts/create-skill.mjs \
   --name release-notes \
   --description &quot;Creates release notes from verified changes. Use for release note requests.&quot; \

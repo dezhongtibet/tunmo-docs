@@ -4,7 +4,7 @@ Organize repeatable workflows into discoverable, maintainable Skill Directories.
 
 ## What a Skill does
 
-<p>A Skill provides task instructions, steps, and supporting resources; tools perform the actual operations. The built-in <code>tunmo-agent</code> Skill guides the Agent in using project capabilities, while <code>skill-creator</code> helps create a standard Skill directory.</p><p>Use the native <code>get_commands</code> command to find <code>skill:*</code> entries. User resources follow Pi's discovery mechanism for project and user directories.</p>
+<p>A Skill provides task instructions, steps, and supporting resources; tools perform the actual operations. The built-in <code>skill-creator</code> Skill helps create a standard Skill directory.</p><p>Use the native <code>get_commands</code> command to find <code>skill:*</code> entries. User resources follow Pi's discovery mechanism for project and user directories.</p>
 
 ## Create a Skill
 

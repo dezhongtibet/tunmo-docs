@@ -12,7 +12,7 @@
 
 ## 能力与可用范围
 
-<ul><li><strong>基础会话：</strong>一个任务对应一个 Agent 进程，使用 Pi 原生消息和工具事件。</li><li><strong>网页交互：</strong>通过浏览器工具打开页面、获取快照、点击、填写和截图；首次使用可自动准备 Chrome。</li><li><strong>内置能力：</strong>Web Search、Web Read、Goal Mode，以及 tunmo-agent / skill-creator Skills。</li><li><strong>GIS 插件：</strong>QGIS 与 GeoPandas 以 MCP 插件提供，按身份从 Tunmo 签名插件索引添加；运行环境由插件服务准备，可用平台以计划为准。</li><li><strong>扩展开发：</strong>清单驱动注册、共享 Runtime、产物保存和执行控制。</li></ul><aside class="note"><strong>使用提示</strong><p>QGIS 与 GeoPandas 不随 Agent 发行，默认没有添加。添加插件和下载运行环境都要先取得用户确认。装过 v1 模块的机器见「v1 模块与迁移」。云端执行目前只有显式启用的本机模拟后端。</p></aside><p>插件索引的地址与公钥随发行配置在 <code>packages/plugins/resources/plugin-indexes.json</code>，下载插件不需要 <code>tunmo-plugins</code> 仓库的读取权限。准备步骤见<a href="quickstart.md">快速开始</a>与 <a href="qgis.md">QGIS</a>。</p>
+<ul><li><strong>基础会话：</strong>一个任务对应一个 Agent 进程，使用 Pi 原生消息和工具事件。</li><li><strong>网页交互：</strong>通过浏览器工具打开页面、获取快照、点击、填写和截图；首次使用可自动准备 Chrome。</li><li><strong>内置能力：</strong>Web Search、Web Read、Goal Mode，以及 skill-creator Skill。</li><li><strong>GIS 插件：</strong>QGIS 与 GeoPandas 以 MCP 插件提供，按身份从 Tunmo 签名插件索引添加；运行环境由插件服务准备，可用平台以计划为准。</li><li><strong>扩展开发：</strong>清单驱动注册、共享 Runtime、产物保存和执行控制。</li></ul><aside class="note"><strong>使用提示</strong><p>QGIS 与 GeoPandas 不随 Agent 发行，默认没有添加。添加插件和下载运行环境都要先取得用户确认。装过 v1 模块的机器见「v1 模块与迁移」。云端执行目前只有显式启用的本机模拟后端。</p></aside><p>插件索引的地址与公钥随发行配置在 <code>packages/plugins/resources/plugin-indexes.json</code>，下载插件不需要 <code>tunmo-plugins</code> 仓库的读取权限。准备步骤见<a href="quickstart.md">快速开始</a>与 <a href="qgis.md">QGIS</a>。</p>
 
 ## 按你的角色阅读
 
