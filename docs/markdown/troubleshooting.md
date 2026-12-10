@@ -16,7 +16,7 @@
 
 ## 平台、计划或内容错误
 
-<dl><dt>RuntimeIncompatible</dt><dd>检查 Agent Node 的实际架构、系统版本和 Catalog 匹配范围。没有兼容的条目就不能使用该插件；迁移时 v1 保持原样。</dd><dt>ConfirmationRequired</dt><dd>先获取计划或审阅结果，再确认其 planId 或 digest；内容在两步之间变了时重新审阅。</dd><dt>InstallationPlanExpired</dt><dd>计划过期或内容变化，重新取计划并确认。</dd><dt>DataTransferDenied</dt><dd><code>--offline</code> 下需要联网的步骤（插件索引、插件归档、Runtime Catalog 或下载）不发请求；联网后重试。</dd><dt>ModuleNotFound</dt><dd><code>tunmo-module</code> 的 plan、update、repair 不再可用，或这台机器没有装过该 v1 模块。GIS 工具改由插件提供。</dd><dt>pending-dependencies</dt><dd>扩展已发现但运行依赖未完整就绪，先补齐已验证制品。</dd><dt>SourceCrsInvalid</dt><dd>先通过数据来源确认并修复源 CRS，再执行 QGIS 空间运算；不要用目标 CRS 猜测输入坐标系。</dd><dt>ExecutorUnavailable</dt><dd>检查当前平台所需监督器与发行资源；Windows 开发构建需要相应 helper。</dd></dl>
+<dl><dt>RuntimeIncompatible</dt><dd>检查 Agent Node 的实际架构、系统版本和 Catalog 匹配范围。没有兼容的条目就不能使用该插件；迁移时 v1 保持原样。</dd><dt>ConfirmationRequired</dt><dd>先获取计划或审阅结果，再确认其 planId 或 digest；内容在两步之间变了时重新审阅。</dd><dt>InstallationPlanExpired</dt><dd>计划过期或内容变化，重新取计划并确认。</dd><dt>DataTransferDenied</dt><dd><code>--offline</code> 下需要联网的步骤（插件索引、插件归档、Runtime Catalog 或下载）不发请求；联网后重试。</dd><dt>ModuleNotFound</dt><dd><code>tunmo-module</code> 的 plan、update、repair 不再可用，或这台机器没有装过该 v1 模块。GIS 工具改由插件提供。</dd><dt>pending-dependencies</dt><dd>扩展已发现但运行依赖未完整就绪，先补齐已验证制品。</dd><dt>SourceCrsInvalid</dt><dd>先通过数据来源确认并修复源 CRS，再执行 QGIS 空间运算；不要用目标 CRS 猜测输入坐标系。</dd><dt>ExecutorUnavailable</dt><dd>检查工具声明的执行器与当前平台的发行资源。Windows 上监督器缺失不再报这个错误，改为降级运行。</dd></dl>
 
 ## 结果文件或磁盘空间问题
 

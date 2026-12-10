@@ -41,7 +41,7 @@ node apps/agent/bin/tunmo-agent.mjs --session-id hello-installed-001 --cwd /abso
 
 ## 验收与常见问题
 
-<ol><li><strong>清单校验：</strong>validate 检查清单，不能证明导出、注册或业务执行成功。</li><li><strong>打包与安装：</strong>pack 成功只证明可打包；install / status 为 ready 说明当前安装依赖可解析，还要检查 enabled。</li><li><strong>新进程激活：</strong>等待 ready 后查看 <code>/tunmo-extensions</code> 的工具名与失败信息。工具缺失时检查 module、definitionExport、工具 name、兼容范围和安装作用域。</li><li><strong>实际调用：</strong>检查 <code>tool_execution_end.isError</code>、文本和 details，产物工具还要验证引用可读；不能以模型复述预期文本作为验收。</li></ol><p><code>RuntimeNotFound</code> / <code>pending-dependencies</code>：补齐<a href="runtimes.md">匹配 Runtime</a>。同版本内容冲突：递增扩展版本。修改后仍是旧行为：启动新进程并检查加载来源。Windows 子进程报 <code>ExecutorUnavailable</code>：核对<a href="runtimes.md">监督器准备</a>。源码仓库的离线集成用例见 <code>test/rpc/managed-native.integration.test.mjs</code>，其中用确定性本地驱动验证真实安装和工具调用，不需要模型服务。</p>
+<ol><li><strong>清单校验：</strong>validate 检查清单，不能证明导出、注册或业务执行成功。</li><li><strong>打包与安装：</strong>pack 成功只证明可打包；install / status 为 ready 说明当前安装依赖可解析，还要检查 enabled。</li><li><strong>新进程激活：</strong>等待 ready 后查看 <code>/tunmo-extensions</code> 的工具名与失败信息。工具缺失时检查 module、definitionExport、工具 name、兼容范围和安装作用域。</li><li><strong>实际调用：</strong>检查 <code>tool_execution_end.isError</code>、文本和 details，产物工具还要验证引用可读；不能以模型复述预期文本作为验收。</li></ol><p><code>RuntimeNotFound</code> / <code>pending-dependencies</code>：补齐<a href="runtimes.md">匹配 Runtime</a>。同版本内容冲突：递增扩展版本。修改后仍是旧行为：启动新进程并检查加载来源。Windows 会话开始时提示进程监督器不可用：核对<a href="runtimes.md">监督器准备</a>；工具照常运行，进程清理改为尽力而为。源码仓库的离线集成用例见 <code>test/rpc/managed-native.integration.test.mjs</code>，其中用确定性本地驱动验证真实安装和工具调用，不需要模型服务。</p>
 
 ## 内容依据
 
